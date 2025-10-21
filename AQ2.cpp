@@ -1,7 +1,6 @@
 //Student ID: 1024030975
 //Lakshay Singh
 //Assignment Question 2 Solution
-
 #include <iostream>
 using namespace std;
 
@@ -22,4 +21,5 @@ int main() {
         cout << arr[i] << " ";
     return 0;
 }
+
 
