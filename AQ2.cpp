@@ -1,22 +1,25 @@
 //Student ID: 1024030975
 //Lakshay Singh
-//Assignment Question 1 Solution
+//Assignment Question 2 Solution
 
 #include <iostream>
 using namespace std;
-int main(){
-    int n, i, key, arr[100];
-    cin >> n;
-    for(i=0;i<n;i++) cin >> arr[i];
-    cin >> key;
-    int low=0, high=n-1, mid, flag=0;
-    while(low<=high){
-        mid=(low+high)/2;
-        if(arr[mid]==key){ cout << "Found at " << mid; flag=1; break; }
-        else if(arr[mid]<key) low=mid+1;
-        else high=mid-1;
+
+int main() {
+    int arr[] = {64, 34, 25, 12, 22, 11, 90};
+    int n = sizeof(arr) / sizeof(arr[0]);
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
     }
-    if(flag==0) cout << "Not Found";
+    cout << "Sorted array: ";
+    for (int i = 0; i < n; i++)
+        cout << arr[i] << " ";
     return 0;
-} 
+}
 
